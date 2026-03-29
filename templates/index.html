@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Global Impact of AI on Jobs 2030</title>
+    <meta name="description"
+        content="A comprehensive analysis of automation risk, salary dynamics, AI exposure, and workforce transformation across 20 professions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg0: #05080f;
+            --bg1: #090d18;
+            --bg2: rgba(10, 16, 32, 0.85);
+            --cyan: #00ffe7;
+            --cyan2: #00c8b8;
+            --green: #39ff6e;
+            --amber: #ffaa00;
+            --red: #ff3b3b;
+            --silver: #c8d6e5;
+            --text: #e8f4f8;
+            --text2: #7a9ab5;
+            --text3: #3a5470;
+            --border: rgba(0, 255, 231, 0.15);
+            --glow: 0 0 20px rgba(0, 255, 231, 0.3), 0 0 60px rgba(0, 255, 231, 0.1)
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg0);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            opacity: 0;
+            transition: opacity .5s ease
+        }
+
+        body.loaded {
+            opacity: 1
+        }
+
+        /* Circuit board pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .04;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%2339ff6e' stroke-width='.5' fill='none'/%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%2339ff6e'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
+            animation: circuitPulse 4s ease-in-out infinite
+        }
+
+        @keyframes circuitPulse {
+
+            0%,
+            100% {
+                opacity: .03
+            }
+
+            50% {
+                opacity: .06
+            }
+        }
+
+        /* Atmospheric orbs */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(800px circle at 10% 20%, rgba(0, 255, 231, .05), transparent), radial-gradient(600px circle at 90% 80%, rgba(57, 255, 110, .04), transparent), radial-gradient(700px circle at 70% 40%, rgba(0, 100, 255, .03), transparent)
+        }
+
+        /* Scanline */
+        .scanline {
+            position: fixed;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 231, .03);
+            z-index: 1;
+            pointer-events: none;
+            animation: scanline 8s linear infinite
+        }
+
+        @keyframes scanline {
+            0% {
+                top: -2px
+            }
+
+            100% {
+                top: 100vh
+            }
+        }
+
+        /* Custom cursor */
+        #cursor {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--cyan);
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width .2s, height .2s, opacity .2s;
+            mix-blend-mode: screen
+        }
+
+        #cursor-glow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 255, 231, .08);
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%)
+        }
+
+        body.cursor-hover #cursor {
+            width: 36px;
+            height: 36px;
+            opacity: .15
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: rgba(5, 8, 15, .92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0, 255, 231, .1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .nav-logo::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan);
+            animation: blink 1.2s step-end infinite;
+            box-shadow: 0 0 8px var(--cyan)
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            position: relative
+        }
+
+        .nav-links a {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--text2);
+            text-decoration: none;
+            padding: 8px 0;
+            transition: color .3s
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text)
+        }
+
+        .nav-links a.active {
+            color: var(--cyan);
+            text-shadow: 0 0 12px var(--cyan)
+        }
+
+        .nav-indicator {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background: var(--cyan);
+            border-radius: 2px;
+            transition: left .35s cubic-bezier(.4, 0, .2, 1), width .35s cubic-bezier(.4, 0, .2, 1);
+            box-shadow: 0 0 10px var(--cyan)
+        }
+
+        .nav-badge {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .nav-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: blink 1.6s ease-in-out infinite;
+            box-shadow: 0 0 8px var(--green)
+        }
+
+        /* SECTIONS */
+        section {
+            position: relative;
+            z-index: 2;
+            padding: 120px 60px 80px
+        }
+
+        .section-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: var(--green);
+            letter-spacing: 4px;
+            margin-bottom: 12px
+        }
+
+        .section-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .6s ease, transform .6s ease
+        }
+
+        .section-heading.is-visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: var(--cyan);
+            box-shadow: 0 0 12px var(--cyan);
+            transition: width .8s ease .3s
+        }
+
+        .section-heading.is-visible::after {
+            width: 80px
+        }
+
+        /* HERO */
+        #home {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 60% 40%;
+            align-items: center;
+            padding-top: 100px;
+            gap: 20px
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center
+        }
+
+        .hero-eyebrow {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: var(--green);
+            border-left: 3px solid var(--green);
+            padding-left: 16px;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp .5s ease forwards
+        }
+
+        .hero-title {
+            margin-bottom: 28px
+        }
+
+        .hero-title .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp .7s ease forwards;
+            margin-right: .3em
+        }
+
+        .hero-title .line {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(36px, 5vw, 68px);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 4px
+        }
+
+        .hero-title .line.gradient .word {
+            background: linear-gradient(90deg, #00ffe7, #39ff6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .hero-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--text2);
+            line-height: 1.9;
+            max-width: 520px;
+            opacity: 0;
+            animation: fadeUp .8s ease 1s forwards
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+            opacity: 0;
+            animation: fadeUp .7s ease 1.4s forwards
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ffe7, #00c8b8);
+            color: #05080f;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: transform .25s, box-shadow .25s
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(0, 255, 231, .4)
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(0, 255, 231, .45);
+            color: var(--cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            padding: 14px 36px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background .3s, border-color .3s
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 231, .07);
+            border-color: var(--cyan)
+        }
+
+        .hero-credits {
+            margin-top: auto;
+            padding-top: 40px
+        }
+
+        .hero-credits-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 4px;
+            color: var(--text3);
+            margin-bottom: 10px
+        }
+
+        .credit-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 231, .05);
+            border: 1px solid rgba(0, 255, 231, .2);
+            border-radius: 6px;
+            padding: 8px 18px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: border-color .3s
+        }
+
+        .credit-chip:hover {
+            border-color: rgba(0, 255, 231, .5)
+        }
+
+        .credit-chip.cyan {
+            color: var(--cyan)
+        }
+
+        .credit-chip.green {
+            color: var(--green);
+            margin-left: 12px
+        }
+
+        .credit-chip .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%
+        }
+
+        .credit-chip.cyan .dot {
+            background: var(--cyan)
+        }
+
+        .credit-chip.green .dot {
+            background: var(--green)
+        }
+
+        .chip-tooltip {
+            position: absolute;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: rgba(9, 13, 24, .97);
+            border: 1px solid rgba(0, 255, 231, .3);
+            border-radius: 10px;
+            padding: 16px 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--glow);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s, transform .25s;
+            white-space: nowrap;
+            z-index: 100
+        }
+
+        .credit-chip:hover .chip-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        .chip-tooltip .tt-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            color: var(--text3);
+            letter-spacing: 1px
+        }
+
+        .chip-tooltip .tt-value {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            color: var(--cyan);
+            margin-bottom: 6px
+        }
+
+        .chip-tooltip .tt-row {
+            display: flex;
+            gap: 16px
+        }
+
+        .chip-tooltip .tt-col {
+            display: flex;
+            flex-direction: column
+        }
+
+        /* Hero SVG */
+        .hero-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative
+        }
+
+        .hero-figure {
+            position: relative;
+            width: 500px;
+            height: 600px
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-18px)
+            }
+        }
+
+        @keyframes rotateRing {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes rotateRingRev {
+            to {
+                transform: rotate(-360deg)
+            }
+        }
+
+        @keyframes flowCircuit {
+            to {
+                stroke-dashoffset: -20
+            }
+        }
+
+        @keyframes eyePulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .6
+            }
+        }
+
+        .orbit-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none
+        }
+
+        .data-orb {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(0, 255, 231, .08);
+            border: 1px solid rgba(0, 255, 231, .4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px)
+        }
+
+        .data-orb .orb-val {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--cyan)
+        }
+
+        .data-orb .orb-lbl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 8px;
+            color: var(--text3);
+            letter-spacing: 1px
+        }
+
+        .data-orb.red {
+            border-color: rgba(255, 59, 59, .4);
+            background: rgba(255, 59, 59, .08)
+        }
+
+        .data-orb.red .orb-val {
+            color: var(--red)
+        }
+
+        @keyframes orbit1 {
+            from {
+                transform: rotate(0deg) translateX(200px) rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg) translateX(200px) rotate(-360deg)
+            }
+        }
+
+        @keyframes orbit2 {
+            from {
+                transform: rotate(0deg) translateX(180px) rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg) translateX(180px) rotate(-360deg)
+            }
+        }
+
+        @keyframes orbit3 {
+            from {
+                transform: rotate(0deg) translateX(210px) rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg) translateX(210px) rotate(-360deg)
+            }
+        }
+
+        @keyframes orbit4 {
+            from {
+                transform: rotate(0deg) translateX(190px) rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg) translateX(190px) rotate(-360deg)
+            }
+        }
+
+        @keyframes orbit5 {
+            from {
+                transform: rotate(0deg) translateX(205px) rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg) translateX(205px) rotate(-360deg)
+            }
+        }
+
+        @keyframes orbit6 {
+            from {
+                transform: rotate(0deg) translateX(185px) rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg) translateX(185px) rotate(-360deg)
+            }
+        }
+
+        /* KPI FLIP CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px
+        }
+
+        .card-wrapper {
+            perspective: 1000px;
+            height: 210px;
+            cursor: pointer
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .75s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .card-wrapper.flipped .card-inner {
+            transform: rotateY(180deg)
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: var(--bg2);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: rgba(12, 20, 40, .95)
+        }
+
+        .card-front:hover {
+            border-color: rgba(0, 255, 231, .45)
+        }
+
+        .card-wrapper:not(.flipped):hover .card-front {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(0, 255, 231, .2), 0 20px 40px rgba(0, 0, 0, .4)
+        }
+
+        .card-front .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px
+        }
+
+        .card-front .card-icon {
+            width: 28px;
+            height: 28px
+        }
+
+        .card-front .card-hint {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 9px;
+            color: var(--text3)
+        }
+
+        .card-front .card-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--text3);
+            margin-bottom: 8px
+        }
+
+        .card-front .card-value {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 42px;
+            color: var(--cyan);
+            flex-grow: 1;
+            display: flex;
+            align-items: center
+        }
+
+        .card-front .card-value.amber {
+            color: var(--amber)
+        }
+
+        .card-front .card-value.red {
+            color: var(--red)
+        }
+
+        .card-front .card-sub {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 12px;
+            color: var(--text2)
+        }
+
+        .card-front .card-bar {
+            height: 3px;
+            background: var(--cyan);
+            border-radius: 2px;
+            margin-top: 8px;
+            width: 0;
+            transition: width 1.2s ease;
+            box-shadow: 0 0 8px var(--cyan)
+        }
+
+        .card-wrapper.is-visible .card-bar {
+            width: 80%
+        }
+
+        .card-back .back-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: var(--cyan);
+            letter-spacing: 3px;
+            margin-bottom: 12px
+        }
+
+        .card-back .back-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.7;
+            flex-grow: 1
+        }
+
+        .card-back .back-bullets {
+            margin: 10px 0;
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.8
+        }
+
+        .card-back .back-bullets span {
+            color: var(--cyan)
+        }
+
+        .card-back .back-flip {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            color: var(--text3);
+            cursor: pointer;
+            text-align: center;
+            transition: color .3s
+        }
+
+        .card-back .back-flip:hover {
+            color: var(--cyan)
+        }
+
+        /* Animate cards on scroll */
+        .card-wrapper {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity .6s ease, transform .6s ease
+        }
+
+        .card-wrapper.is-visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* CHART CONTAINERS */
+        .chart-row {
+            display: grid;
+            gap: 24px;
+            margin-bottom: 24px
+        }
+
+        .chart-row.r1 {
+            grid-template-columns: 40% 1fr
+        }
+
+        .chart-row.r3 {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .chart-card {
+            background: rgba(10, 16, 32, .7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 255, 231, .12);
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .6s ease, transform .6s ease
+        }
+
+        .chart-card.is-visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px
+        }
+
+        .chart-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: var(--text)
+        }
+
+        .chart-info {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            color: var(--text3);
+            cursor: help;
+            position: relative
+        }
+
+        .chart-canvas-wrap {
+            position: relative
+        }
+
+        .doughnut-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none
+        }
+
+        .doughnut-center .dc-val {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 28px;
+            color: #fff
+        }
+
+        .doughnut-center .dc-lbl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            color: var(--text3);
+            letter-spacing: 2px
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 16px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 13px;
+            color: var(--text2)
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: 20px;
+            right: 28px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: rgba(13, 26, 42, .6);
+            pointer-events: none;
+            z-index: 0
+        }
+
+        .chart-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            color: var(--text2);
+            margin-top: 12px;
+            text-align: center
+        }
+
+        /* INSIGHTS TIMELINE */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 40px auto 0
+        }
+
+        .timeline-line-wrap {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 2px
+        }
+
+        .timeline-line {
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(var(--cyan), var(--green));
+            border-radius: 2px;
+            transition: height .1s linear
+        }
+
+        .insight-node {
+            display: grid;
+            grid-template-columns: 1fr 44px 1fr;
+            align-items: start;
+            margin-bottom: 60px;
+            position: relative
+        }
+
+        .insight-node .node-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg1);
+            border: 2px solid var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 231, .5);
+            z-index: 2;
+            transform: scale(0);
+            transition: transform .4s cubic-bezier(.34, 1.56, .64, 1)
+        }
+
+        .insight-node.is-visible .node-circle {
+            transform: scale(1)
+        }
+
+        .insight-card {
+            background: var(--bg2);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            opacity: 0;
+            transition: opacity .7s ease, transform .7s ease
+        }
+
+        .insight-node:nth-child(odd) .insight-card {
+            grid-column: 3;
+            transform: translateX(60px)
+        }
+
+        .insight-node:nth-child(even) .insight-card {
+            grid-column: 1;
+            transform: translateX(-60px)
+        }
+
+        .insight-node:nth-child(odd) .node-circle {
+            grid-column: 2;
+            grid-row: 1
+        }
+
+        .insight-node:nth-child(even) .node-circle {
+            grid-column: 2;
+            grid-row: 1
+        }
+
+        .insight-node.is-visible .insight-card {
+            opacity: 1;
+            transform: translateX(0)
+        }
+
+        .insight-icon {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 12px
+        }
+
+        .insight-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px
+        }
+
+        .insight-body {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 16px
+        }
+
+        .insight-stat .stat-val {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        .insight-stat .stat-lbl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--text3);
+            margin-top: 4px
+        }
+
+        .stat-cyan {
+            color: var(--cyan);
+            text-shadow: 0 0 20px rgba(0, 255, 231, .5)
+        }
+
+        .stat-red {
+            color: var(--red);
+            text-shadow: 0 0 20px rgba(255, 59, 59, .5)
+        }
+
+        .stat-amber {
+            color: var(--amber);
+            text-shadow: 0 0 20px rgba(255, 170, 0, .5)
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 40px;
+            align-items: start
+        }
+
+        .about-card {
+            background: var(--bg2);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: conic-gradient(var(--cyan), var(--green), var(--cyan));
+            border-radius: 18px;
+            z-index: -1;
+            animation: spinBorder 4s linear infinite;
+            opacity: .3
+        }
+
+        @keyframes spinBorder {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .about-card::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: var(--bg1);
+            border-radius: 15px;
+            z-index: -1
+        }
+
+        .about-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            color: var(--cyan);
+            margin-bottom: 16px
+        }
+
+        .about-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 24px
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px
+        }
+
+        .about-stat-chip {
+            background: rgba(0, 255, 231, .05);
+            border: 1px solid rgba(0, 255, 231, .2);
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-align: center;
+            flex: 1
+        }
+
+        .about-stat-chip .asc-val {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 20px;
+            color: var(--cyan)
+        }
+
+        .about-stat-chip .asc-lbl {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 12px;
+            color: var(--text3)
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .tech-badge {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--green);
+            background: rgba(57, 255, 110, .07);
+            border: 1px solid rgba(57, 255, 110, .2);
+            border-radius: 4px;
+            padding: 4px 12px
+        }
+
+        /* DEV FLIP CARDS */
+        .dev-flip-wrapper {
+            perspective: 1000px;
+            height: 420px;
+            cursor: pointer
+        }
+
+        .dev-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .7s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .dev-flip-wrapper:hover .dev-flip-inner {
+            transform: rotateY(180deg)
+        }
+
+        .dev-flip-front,
+        .dev-flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            overflow: hidden
+        }
+
+        .dev-flip-back {
+            transform: rotateY(180deg)
+        }
+
+        .dev-flip-front {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            padding: 32px;
+            transition: border-color .3s, box-shadow .3s
+        }
+
+        .dev-flip-wrapper:hover .dev-flip-front {
+            border-color: rgba(0, 255, 231, .5);
+            box-shadow: 0 0 40px rgba(0, 255, 231, .15)
+        }
+
+        .dev-photo-wrap {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin-bottom: 24px
+        }
+
+        .dev-photo-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(var(--cyan), var(--green), var(--cyan), var(--green), var(--cyan));
+            animation: spinBorder 3s linear infinite
+        }
+
+        .dev-photo-wrap img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg1);
+            z-index: 1
+        }
+
+        .dev-flip-front .dev-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px
+        }
+
+        .dev-flip-front .dev-role {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            color: var(--text2);
+            margin-bottom: 12px;
+            letter-spacing: 1px
+        }
+
+        .dev-flip-front .dev-hint {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: var(--text3);
+            opacity: .6
+        }
+
+        .dev-flip-back {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(12, 20, 40, .97);
+            border: 1px solid rgba(0, 255, 231, .3);
+            padding: 36px;
+            text-align: center
+        }
+
+        .dev-flip-back .back-icon {
+            font-size: 40px;
+            margin-bottom: 16px
+        }
+
+        .dev-flip-back .back-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: var(--cyan);
+            margin-bottom: 20px;
+            letter-spacing: 2px
+        }
+
+        .dev-flip-back .info-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px 20px;
+            text-align: left;
+            width: 100%;
+            max-width: 260px
+        }
+
+        .dev-flip-back .info-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--text3)
+        }
+
+        .dev-flip-back .info-val {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px
+        }
+
+        .dev-flip-back .info-val.cyan {
+            color: var(--cyan)
+        }
+
+        .dev-flip-back .info-val.green {
+            color: var(--green)
+        }
+
+        .dev-flip-back .back-hint {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            color: var(--text3);
+            margin-top: 20px;
+            opacity: .5
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid rgba(0, 255, 231, .1);
+            padding: 32px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(180deg, transparent, rgba(5, 8, 15, .5))
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--green), transparent);
+            background-size: 200% 1px;
+            animation: shimmerBorder 3s linear infinite
+        }
+
+        @keyframes shimmerBorder {
+            0% {
+                background-position: 200% center
+            }
+
+            100% {
+                background-position: -200% center
+            }
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--cyan)
+        }
+
+        .footer-copy,
+        .footer-tech {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 12px;
+            color: var(--text3)
+        }
+
+        @media(max-width:1280px) {
+            .hero-title .line {
+                font-size: clamp(32px, 4.5vw, 56px)
+            }
+
+            .kpi-grid {
+                gap: 14px
+            }
+
+            .about-grid {
+                gap: 20px
+            }
+        }
+
+        @media(max-width:1024px) {
+            #home {
+                grid-template-columns: 1fr;
+                text-align: center
+            }
+
+            .hero-right {
+                display: none
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .chart-row.r1,
+            .chart-row.r3 {
+                grid-template-columns: 1fr
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr
+            }
+
+            .dev-flip-wrapper {
+                height: 380px
+            }
+
+            .insight-node {
+                grid-template-columns: 1fr
+            }
+
+            .insight-node .node-circle {
+                display: none
+            }
+
+            .insight-node:nth-child(odd) .insight-card,
+            .insight-node:nth-child(even) .insight-card {
+                grid-column: 1;
+                transform: translateY(30px)
+            }
+
+            .timeline-line-wrap {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scanline"></div>
+    <div id="cursor"></div>
+    <div id="cursor-glow"></div>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-logo">AI·JOBS·2030</div>
+        <div class="nav-links">
+            <a href="#home" class="active" data-section="home">HOME</a>
+            <a href="#overview" data-section="overview">OVERVIEW</a>
+            <a href="#analysis" data-section="analysis">ANALYSIS</a>
+            <a href="#insights" data-section="insights">INSIGHTS</a>
+            <a href="#about" data-section="about">ABOUT</a>
+            <div class="nav-indicator"></div>
+        </div>
+        <div class="nav-badge">3,000 RECORDS ANALYZED</div>
+    </nav>
+
+    <!-- SECTION 1: HOME -->
+    <section id="home">
+        <div class="hero-left">
+            <div class="hero-eyebrow">WORKFORCE INTELLIGENCE REPORT</div>
+            <div class="hero-title">
+                <span class="line"><span class="word" style="animation-delay:0s">GLOBAL </span><span class="word"
+                        style="animation-delay:.12s"> IMPACT</span></span>
+                <span class="line gradient"><span class="word" style="animation-delay:.24s">OF </span><span class="word"
+                        style="animation-delay:.36s">AI </span><span class="word"
+                        style="animation-delay:.48s">ON</span></span>
+                <span class="line"><span class="word" style="animation-delay:.6s">JOBS </span><span class="word"
+                        style="animation-delay:.72s">2030</span></span>
+            </div>
+            <p class="hero-subtitle">A comprehensive analysis of automation risk, salary dynamics, AI exposure, and
+                workforce transformation across 20 professions and 3,000 workers.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="btn-explore">EXPLORE ANALYSIS</button>
+                <button class="btn-secondary" id="btn-insights">VIEW INSIGHTS →</button>
+            </div>
+            <div class="hero-credits">
+                <div class="hero-credits-label">PROJECT DEVELOPED BY</div>
+                <div class="credit-chip cyan"><span class="dot"></span>ARYA SHAH · AI DEVELOPER
+                    <div class="chip-tooltip">
+                        <div class="tt-col"><span class="tt-label">FULL NAME</span><span class="tt-value">Shah Arya</span></div>
+                        <div class="tt-row">
+                            <div class="tt-col"><span class="tt-label">DEGREE</span><span
+                                    class="tt-value">BE in IT</span></div>
+                            <div class="tt-col"><span class="tt-label">ROLE</span><span class="tt-value">AI Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-figure">
+                <svg viewBox="0 0 500 600" width="500" height="600" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e8f4f8" />
+                            <stop offset="50%" stop-color="#a0b4c8" />
+                            <stop offset="100%" stop-color="#7a8fa3" />
+                        </linearGradient>
+                        <filter id="eyeGlow">
+                            <feGaussianBlur stdDeviation="3" result="g" />
+                            <feMerge>
+                                <feMergeNode in="g" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <!-- Energy rings -->
+                    <circle cx="250" cy="280" r="220" fill="none" stroke="#00ffe7" stroke-width="1.5"
+                        stroke-dasharray="12 8" opacity=".3"
+                        style="animation:rotateRing 12s linear infinite;transform-origin:250px 280px" />
+                    <circle cx="250" cy="280" r="190" fill="none" stroke="#39ff6e" stroke-width=".8"
+                        stroke-dasharray="6 12" opacity=".2"
+                        style="animation:rotateRingRev 20s linear infinite;transform-origin:250px 280px" />
+                    <g style="animation:float 4s ease-in-out infinite">
+                        <!-- Head -->
+                        <rect x="215" y="120" width="70" height="80" rx="20" fill="url(#chrome)" opacity=".9" />
+                        <circle cx="237" cy="155" r="6" fill="#00ffe7" filter="url(#eyeGlow)"
+                            style="animation:eyePulse 1.5s ease-in-out infinite" />
+                        <circle cx="263" cy="155" r="6" fill="#00ffe7" filter="url(#eyeGlow)"
+                            style="animation:eyePulse 1.5s ease-in-out infinite;animation-delay:.3s" />
+                        <!-- Neck -->
+                        <rect x="240" y="200" width="20" height="20" rx="4" fill="url(#chrome)" opacity=".7" />
+                        <!-- Torso -->
+                        <rect x="205" y="220" width="90" height="140" rx="16" fill="url(#chrome)" opacity=".85" />
+                        <path d="M235 260 L250 245 L265 260 L250 275Z" fill="none" stroke="#39ff6e" stroke-width="1"
+                            opacity=".6" />
+                        <!-- Arms -->
+                        <rect x="175" y="230" width="25" height="100" rx="12" fill="url(#chrome)" opacity=".8"
+                            transform="rotate(-8,187,280)" />
+                        <rect x="300" y="230" width="25" height="100" rx="12" fill="url(#chrome)" opacity=".8"
+                            transform="rotate(8,312,280)" />
+                        <!-- Legs -->
+                        <rect x="215" y="365" width="28" height="110" rx="12" fill="url(#chrome)" opacity=".8" />
+                        <rect x="257" y="365" width="28" height="110" rx="12" fill="url(#chrome)" opacity=".8" />
+                        <!-- Circuit lines -->
+                        <path d="M220 250 L220 340" stroke="#39ff6e" stroke-width=".8" opacity=".5"
+                            stroke-dasharray="4 4" style="animation:flowCircuit 2s linear infinite" />
+                        <path d="M280 250 L280 340" stroke="#39ff6e" stroke-width=".8" opacity=".5"
+                            stroke-dasharray="4 4"
+                            style="animation:flowCircuit 2s linear infinite;animation-delay:.5s" />
+                        <path d="M230 300 L270 300" stroke="#39ff6e" stroke-width=".8" opacity=".4"
+                            stroke-dasharray="3 5" style="animation:flowCircuit 3s linear infinite" />
+                    </g>
+                </svg>
+                <!-- Orbiting data orbs -->
+                <div class="orbit-container">
+                    <div class="data-orb" style="top:50%;left:50%;animation:orbit1 18s linear infinite"><span
+                            class="orb-val">50.7%</span><span class="orb-lbl">MEDIUM</span></div>
+                    <div class="data-orb red"
+                        style="top:50%;left:50%;animation:orbit2 22s linear infinite;animation-delay:-2s"><span
+                            class="orb-val">24.7%</span><span class="orb-lbl">HIGH</span></div>
+                    <div class="data-orb"
+                        style="top:50%;left:50%;animation:orbit3 26s linear infinite;animation-delay:-4s"><span
+                            class="orb-val">24.6%</span><span class="orb-lbl">LOW</span></div>
+                    <div class="data-orb"
+                        style="top:50%;left:50%;animation:orbit4 20s linear infinite;animation-delay:-1s"><span
+                            class="orb-val">$89K</span><span class="orb-lbl">AVG SAL</span></div>
+                    <div class="data-orb"
+                        style="top:50%;left:50%;animation:orbit5 24s linear infinite;animation-delay:-3s"><span
+                            class="orb-val">3,000</span><span class="orb-lbl">WORKERS</span></div>
+                    <div class="data-orb"
+                        style="top:50%;left:50%;animation:orbit6 28s linear infinite;animation-delay:-5s"><span
+                            class="orb-val">20</span><span class="orb-lbl">JOBS</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: OVERVIEW -->
+    <section id="overview">
+        <div class="section-label">02 / OVERVIEW</div>
+        <h2 class="section-heading">WORKFORCE METRICS</h2>
+        <div class="kpi-grid" id="kpi-grid"><!-- JS fills 8 cards --></div>
+    </section>
+
+    <!-- SECTION 3: ANALYSIS -->
+    <section id="analysis">
+        <div class="section-label">03 / DATA ANALYSIS</div>
+        <h2 class="section-heading">WORKFORCE VISUALIZATIONS</h2>
+        <div class="chart-row r1">
+            <div class="chart-card">
+                <div class="chart-header"><span class="chart-title">Risk Distribution</span></div>
+                <div class="chart-canvas-wrap"><canvas id="chartRisk" width="350" height="350"></canvas>
+                    <div class="doughnut-center">
+                        <div class="dc-val">3,000</div>
+                        <div class="dc-lbl">WORKERS</div>
+                    </div>
+                </div>
+                <div class="chart-legend" id="riskLegend"></div>
+            </div>
+            <div class="chart-card" style="min-height:680px">
+                <div class="chart-header"><span class="chart-title">Automation Probability by Job</span></div>
+                <div style="position:relative;height:620px"><canvas id="chartAutoJob"></canvas></div>
+            </div>
+        </div>
+        <div class="chart-row" style="grid-template-columns:1fr">
+            <div class="chart-card">
+                <div class="chart-header"><span class="chart-title">Salary vs Automation Probability</span></div>
+                <div style="position:relative;height:420px"><canvas id="chartSalaryAuto"></canvas></div>
+                <div class="watermark">SCATTER</div>
+            </div>
+        </div>
+        <div class="chart-row r3">
+            <div class="chart-card">
+                <div class="chart-header"><span class="chart-title">Salary by Education Level</span></div>
+                <div style="position:relative;height:320px"><canvas id="chartEduSalary"></canvas></div>
+            </div>
+            <div class="chart-card" style="min-height:680px">
+                <div class="chart-header"><span class="chart-title">Tech Growth Factor by Job</span></div>
+                <div style="position:relative;height:620px"><canvas id="chartTechGrowth"></canvas></div>
+            </div>
+        </div>
+        <div class="chart-row" style="grid-template-columns:1fr">
+            <div class="chart-card">
+                <div class="chart-header"><span class="chart-title">AI Exposure vs Automation Risk</span></div>
+                <div style="position:relative;height:420px"><canvas id="chartExposure"></canvas></div>
+                <div class="watermark">r = 0.014</div>
+                <p class="chart-subtitle">Pearson r = 0.014 confirms that AI exposure and automation risk are
+                    effectively uncorrelated.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: INSIGHTS -->
+    <section id="insights">
+        <div class="section-label">04 / KEY INSIGHTS</div>
+        <h2 class="section-heading">CRITICAL FINDINGS</h2>
+        <div class="timeline-container">
+            <div class="timeline-line-wrap">
+                <div class="timeline-line" id="timeline-line"></div>
+            </div>
+            <div class="insight-node">
+                <div></div>
+                <div class="node-circle">1</div>
+                <div class="insight-card"><svg class="insight-icon" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)"
+                        stroke-width="1.5">
+                        <circle cx="16" cy="10" r="6" />
+                        <path d="M6 28c0-6 4-10 10-10s10 4 10 10" />
+                    </svg>
+                    <h3 class="insight-heading">Job Title Is The Master Predictor</h3>
+                    <p class="insight-body">Risk category is determined by job title alone with 98–100% accuracy.
+                        Individual attributes like salary, years of experience, and education level have negligible
+                        influence on whether a role faces automation.</p>
+                    <div class="insight-stat">
+                        <div class="stat-val stat-cyan">98%</div>
+                        <div class="stat-lbl">PREDICTION ACCURACY</div>
+                    </div>
+                </div>
+            </div>
+            <div class="insight-node">
+                <div class="insight-card"><svg class="insight-icon" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)"
+                        stroke-width="1.5">
+                        <rect x="4" y="4" width="24" height="8" rx="2" />
+                        <rect x="4" y="14" width="24" height="8" rx="2" />
+                        <rect x="4" y="24" width="24" height="4" rx="2" />
+                    </svg>
+                    <h3 class="insight-heading">Three Unmistakable Automation Tiers</h3>
+                    <p class="insight-body">Jobs cluster into exactly three tiers: ~17% probability (safe), ~50%
+                        probability (borderline), and ~83% probability (highly vulnerable). The enormous gaps between
+                        tiers suggest this is a structural pattern, not a spectrum.</p>
+                    <div class="insight-stat">
+                        <div class="stat-val stat-cyan">3 TIERS</div>
+                        <div class="stat-lbl">NO AMBIGUOUS MIDDLE</div>
+                    </div>
+                </div>
+                <div class="node-circle">2</div>
+                <div></div>
+            </div>
+            <div class="insight-node">
+                <div></div>
+                <div class="node-circle">3</div>
+                <div class="insight-card"><svg class="insight-icon" viewBox="0 0 32 32" fill="none" stroke="var(--cyan)"
+                        stroke-width="1.5">
+                        <path d="M8 16h6M18 16h6M14 16l4 0" stroke-dasharray="2 2" />
+                        <circle cx="8" cy="16" r="3" />
+                        <circle cx="24" cy="16" r="3" />
+                    </svg>
+                    <h3 class="insight-heading">AI Exposure ≠ Automation Risk</h3>
+                    <p class="insight-body">The correlation between how much a role uses AI and its likelihood of being
+                        automated is effectively zero (r = 0.014). AI Engineers interact with AI the most, yet face the
+                        lowest replacement risk. Exposure signals mastery — not vulnerability.</p>
+                    <div class="insight-stat">
+                        <div class="stat-val stat-cyan">r = 0.014</div>
+                        <div class="stat-lbl">NEAR-ZERO CORRELATION</div>
+                    </div>
+                </div>
+            </div>
+            <div class="insight-node">
+                <div class="insight-card"><svg class="insight-icon" viewBox="0 0 32 32" fill="none" stroke="var(--red)"
+                        stroke-width="1.5">
+                        <path d="M16 4v20M10 12l6-8 6 8" />
+                        <line x1="8" y1="28" x2="24" y2="28" />
+                    </svg>
+                    <h3 class="insight-heading">Salary Offers Zero Protection</h3>
+                    <p class="insight-body">High-risk workers earn an average of $87,359 while Low-risk workers earn
+                        $89,167 — a difference of just $1,808. Automation has no economic preference. Both low-paid and
+                        well-compensated roles face the same threat levels within their tier.</p>
+                    <div class="insight-stat">
+                        <div class="stat-val stat-red">$1.8K</div>
+                        <div class="stat-lbl">GAP BETWEEN RISK TIERS</div>
+                    </div>
+                </div>
+                <div class="node-circle">4</div>
+                <div></div>
+            </div>
+            <div class="insight-node">
+                <div></div>
+                <div class="node-circle">5</div>
+                <div class="insight-card"><svg class="insight-icon" viewBox="0 0 32 32" fill="none"
+                        stroke="var(--amber)" stroke-width="1.5">
+                        <path d="M16 4l-8 12h6v12h4V16h6z" />
+                    </svg>
+                    <h3 class="insight-heading">Education Has Minimal Salary Impact</h3>
+                    <p class="insight-body">Across all four education levels — High School through PhD — average
+                        salaries differ by only 3.3%. The role you work in, and how many years you have worked it, are
+                        exponentially more important determinants of compensation than the degree you hold.</p>
+                    <div class="insight-stat">
+                        <div class="stat-val stat-amber">3.3%</div>
+                        <div class="stat-lbl">PhD PREMIUM OVER HIGH SCHOOL</div>
+                    </div>
+                </div>
+            </div>
+            <div class="insight-node">
+                <div class="insight-card"><svg class="insight-icon" viewBox="0 0 32 32" fill="none"
+                        stroke="var(--amber)" stroke-width="1.5">
+                        <path d="M16 28V8M10 14l6-6 6 6" />
+                        <circle cx="16" cy="6" r="2" />
+                    </svg>
+                    <h3 class="insight-heading">Manual Fields Lead Technology Adoption</h3>
+                    <p class="insight-body">Chef (1.081×) and Truck Driver (1.027×) have higher tech growth factors than
+                        Data Scientists (0.96×). Kitchen robotics, IoT appliances, and autonomous vehicle development
+                        are advancing so rapidly that traditionally non-tech professions are now at the frontier of
+                        technological disruption.</p>
+                    <div class="insight-stat">
+                        <div class="stat-val stat-amber">1.081×</div>
+                        <div class="stat-lbl">CHEF'S TECH GROWTH FACTOR</div>
+                    </div>
+                </div>
+                <div class="node-circle">6</div>
+                <div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: ABOUT -->
+    <section id="about">
+        <div class="section-label">05 / ABOUT</div>
+        <h2 class="section-heading">THE PROJECT & DEVELOPER</h2>
+        <div class="about-grid">
+            <!-- Research Card -->
+            <div class="about-card">
+                <h3 class="about-title">About The Research</h3>
+                <p class="about-text">This research project analyzes the projected impact of artificial intelligence and
+                    automation on the global workforce by 2030. Using a dataset of 3,000 workers spanning 20 diverse
+                    professions, we examine automation probability, salary dynamics, AI exposure, education outcomes,
+                    and skill distributions to identify which roles face the greatest disruption — and why.</p>
+                <div class="about-stats">
+                    <div class="about-stat-chip">
+                        <div class="asc-val">3,000</div>
+                        <div class="asc-lbl">Records</div>
+                    </div>
+                    <div class="about-stat-chip">
+                        <div class="asc-val">18</div>
+                        <div class="asc-lbl">Variables</div>
+                    </div>
+                    <div class="about-stat-chip">
+                        <div class="asc-val">20</div>
+                        <div class="asc-lbl">Professions</div>
+                    </div>
+                </div>
+                <div class="tech-badges"><span class="tech-badge">Python</span><span
+                        class="tech-badge">Pandas</span><span class="tech-badge">FastAPI</span><span
+                        class="tech-badge">Chart.js</span><span class="tech-badge">HTML5</span></div>
+            </div>
+            <!-- ARYA SHAH FLIP CARD -->
+            <div class="dev-flip-wrapper">
+                <div class="dev-flip-inner">
+                    <div class="dev-flip-front">
+                        <div class="dev-photo-wrap"><img src="/images/aayu.jpeg" alt="Arya Shah" loading="lazy"></div>
+                        <div class="dev-name">Arya Shah</div>
+                        <div class="dev-role">AI Developer</div>
+                        <div class="dev-hint">↻ HOVER TO FLIP</div>
+                    </div>
+                    <div class="dev-flip-back">
+                        <div class="back-icon">🧑‍💻</div>
+                        <div class="back-name">SHAH ARYA</div>
+                        <div class="info-grid">
+                            <span class="info-label">DEGREE</span><span class="info-val cyan">BE in IT</span>
+                            <span class="info-label">STUDY</span><span class="info-val cyan">Information Technology</span>
+                            <span class="info-label">FOCUS</span><span class="info-val cyan">AI Development</span>
+                            <span class="info-label">ROLE</span><span class="info-val cyan">Sole Developer</span>
+                        </div>
+                        <div class="back-hint">← HOVER OUT TO FLIP BACK</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">AI·JOBS·2030</div>
+        <div class="footer-copy">© 2030 · Arya Shah — AI Developer | BE in Information Technology</div>
+        <div class="footer-tech">Built with Python · FastAPI · Chart.js</div>
+    </footer>
+
+    <script id="dashboard-data" type="application/json">{{ data_json | safe }}</script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+
+</html>
